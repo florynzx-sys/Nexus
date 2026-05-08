@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Nexus UT — Portal Navigasi Sumber Belajar</title>
+  <meta name="description" content="Portal navigasi sumber belajar digital mahasiswa Universitas Terbuka"/>
+  <meta name="theme-color" content="#0D0820"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Nexus UT"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--p1:#7C3AED;--p2:#A855F7;--p3:#EC4899;--bg:#0D0820;--card:rgba(255,255,255,0.06);--card2:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.06);--text:#F5F3FF;--muted:rgba(245,243,255,0.55);--hint:rgba(245,243,255,0.3);--r:16px;--r-sm:13px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 55% at 15% 15%,rgba(124,58,237,0.28) 0%,transparent 55%),radial-gradient(ellipse 65% 45% at 85% 25%,rgba(59,130,246,0.18) 0%,transparent 50%),radial-gradient(ellipse 55% 65% at 50% 95%,rgba(236,72,153,0.18) 0%,transparent 55%);pointer-events:none;z-index:0}
+    header{position:sticky;top:0;z-index:100;background:rgba(13,8,32,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top))}
+    .hi{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px}
+    .logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+    .logo svg{width:34px;height:34px;flex-shrink:0}
+    .logo-name{font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+    .logo-name span{background:linear-gradient(90deg,#C4B5FD,#F9A8D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hright{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .hbtn{background:rgba(255,255,255,0.07);border:1px solid var(--border);border-radius:20px;padding:6px 13px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .2s}
+    .hbtn:hover{background:rgba(124,58,237,0.2);color:#C4B5FD;border-color:rgba(124,58,237,0.4)}
+    #ibtn{display:none;background:linear-gradient(135deg,var(--p1),var(--p3));border:none;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:700;color:white;cursor:pointer;font-family:inherit}
+    .hero{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:32px 18px 20px}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.18);border:1px solid rgba(124,58,237,0.3);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;color:#C4B5FD;margin-bottom:14px}
+    .hero-title{font-size:clamp(24px,5vw,36px);font-weight:800;line-height:1.18;letter-spacing:-.5px;margin-bottom:10px}
+    .hero-title .g{background:linear-gradient(135deg,#C4B5FD,#F9A8D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{font-size:13px;color:var(--muted);line-height:1.7;max-width:500px;margin-bottom:20px}
+    .sw{position:relative;margin-bottom:12px}
+    .sw input{width:100%;background:rgba(255,255,255,0.07);border:1.5px solid var(--border);border-radius:14px;padding:13px 40px 13px 46px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s}
+    .sw input:focus{border-color:var(--p1);background:rgba(124,58,237,0.1)}
+    .sw input::placeholder{color:var(--hint)}
+    .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px}
+    .sc{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:13px;color:var(--muted);display:none;padding:4px}
+    .pbar{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:9px 13px;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:rgba(253,230,138,0.8);line-height:1.5;margin-bottom:22px}
+    .main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 18px 70px}
+    .tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex-shrink:0;background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:5px}
+    .tab:hover{color:var(--text);border-color:var(--border)}
+    .tab.active{background:linear-gradient(135deg,var(--p1),var(--p2));border-color:transparent;color:white}
+    .section{margin-bottom:26px}
+    .sec-head{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+    .sec-line{height:2px;width:16px;border-radius:2px;flex-shrink:0}
+    .sec-title{font-size:13px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.06em}
+    .sec-count{margin-left:auto;font-size:12px;color:var(--hint)}
+    .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:9px}
+    .feat-card{border-radius:var(--r);padding:16px;cursor:pointer;transition:transform .2s,opacity .2s;position:relative;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+    .feat-card::before{content:'';position:absolute;top:-25px;right:-25px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.07);pointer-events:none}
+    .feat-card:hover{transform:translateY(-2px);opacity:.92}
+    .feat-card:active{transform:scale(.97)}
+    .fc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+    .fc-icon{font-size:22px}
+    .fc-arr{width:24px;height:24px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white;font-weight:700;flex-shrink:0}
+    .fc-name{font-size:14px;font-weight:800;color:white;margin-bottom:2px;line-height:1.2}
+    .fc-sub{font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+    .fc-desc{font-size:11px;color:rgba(255,255,255,0.72);line-height:1.4}
+    .list-grid{display:flex;flex-direction:column;gap:7px}
+    @media(min-width:560px){.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+    .list-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r-sm);padding:13px 14px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .2s;text-decoration:none}
+    .list-card:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.13);transform:translateX(2px)}
+    .list-card:active{transform:scale(.98)}
+    .lc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:1px}
+    .lc-body{flex:1;min-width:0}
+    .lc-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+    .lc-sub{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+    .lc-desc{font-size:11px;color:var(--muted);line-height:1.45}
+    .lc-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;padding-top:2px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 5px rgba(52,211,153,0.5)}
+    .arr{color:rgba(255,255,255,0.2);font-size:14px;font-weight:700}
+    .empty{display:none;text-align:center;padding:48px 20px;color:var(--muted)}
+    .empty .e{font-size:40px;margin-bottom:10px}
+    #offbar{display:none;background:rgba(239,68,68,0.15);border-bottom:1px solid rgba(239,68,68,0.2);text-align:center;padding:8px;font-size:12px;color:#FCA5A5;position:sticky;top:58px;z-index:99}
+    .ip-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+    .ip-overlay.open{display:flex}
+    .ip-panel{background:#160D33;border:1px solid rgba(124,58,237,0.3);border-radius:24px 24px 0 0;padding:20px 22px 32px;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;animation:su .25s ease}
+    @keyframes su{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .ip-handle{width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:4px;margin:0 auto 18px}
+    .ip-head{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+    .ip-ico{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--p1),var(--p3));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .ip-title{font-size:17px;font-weight:800;color:var(--text)}
+    .ip-close{margin-left:auto;background:rgba(255,255,255,0.07);border:none;width:30px;height:30px;border-radius:50%;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
+    .ip-sec{margin-bottom:18px}
+    .ip-label{font-size:11px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+    .ip-text{font-size:13px;color:var(--muted);line-height:1.7}
+    .ip-steps{list-style:none}
+    .ip-steps li{display:flex;gap:9px;font-size:13px;color:rgba(245,243,255,0.72);margin-bottom:7px;line-height:1.5}
+    .ip-n{width:21px;height:21px;background:rgba(124,58,237,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#C4B5FD;flex-shrink:0;margin-top:1px}
+    .ip-priv-box{background:rgba(245,158,11,0.09);border:1px solid rgba(245,158,11,0.22);border-radius:11px;padding:11px 13px;font-size:12px;color:rgba(253,230,138,0.82);line-height:1.6;display:flex;gap:8px}
+    #stb{position:fixed;bottom:22px;right:18px;width:40px;height:40px;background:linear-gradient(135deg,var(--p1),var(--p2));border:none;border-radius:50%;color:white;font-size:15px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:50;box-shadow:0 4px 16px rgba(124,58,237,0.4)}
+    #stb.show{display:flex}
+  </style>
+</head>
+<body>
+<div id="offbar">⚠️ Sedang offline / Offline</div>
+<header>
+  <div class="hi">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="34" height="34" rx="9" fill="url(#lg)"/>
+        <circle cx="17" cy="17" r="6" stroke="white" stroke-width="1.8" fill="none"/>
+        <circle cx="17" cy="8" r="2" fill="white" opacity=".9"/>
+        <circle cx="17" cy="26" r="2" fill="white" opacity=".9"/>
+        <circle cx="8" cy="17" r="2" fill="white" opacity=".9"/>
+        <circle cx="26" cy="17" r="2" fill="white" opacity=".9"/>
+        <line x1="17" y1="10" x2="17" y2="12.2" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="17" y1="21.8" x2="17" y2="24" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="10" y1="17" x2="12.2" y2="17" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="21.8" y1="17" x2="24" y2="17" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="17" cy="17" r="2" fill="white"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
+      </svg>
+      <div class="logo-name">Nexus <span>UT</span></div>
+    </a>
+    <div class="hright">
+      <button class="hbtn" onclick="openInfo()">ℹ️ Info</button>
+      <button class="hbtn" id="lbtn" onclick="toggleLang()">🌐 EN</button>
+      <button id="ibtn" onclick="installPWA()">📲 Install</button>
+    </div>
+  </div>
+</header>
+<div class="hero">
+  <div class="badge">✦ <span id="badge">Portal Navigasi Mahasiswa UT</span></div>
+  <div class="hero-title"><span id="ht1">Satu Pintu untuk</span><br/><span class="g" id="ht2">Semua Platform Belajar UT</span></div>
+  <p class="hero-sub" id="hsub">Nexus UT mengumpulkan seluruh platform resmi dan sumber belajar Universitas Terbuka dalam satu tempat yang mudah diakses kapan saja.</p>
+  <div class="sw">
+    <span class="si">🔍</span>
+    <input type="text" id="sinput" placeholder="Cari platform atau sumber belajar..." oninput="doSearch()"/>
+    <button class="sc" id="sclr" onclick="clearSearch()">✕</button>
+  </div>
+  <div class="pbar"><span>🔒</span><span id="ptxt">Nexus UT hanya mengarahkan ke platform resmi UT. Login dilakukan di masing-masing platform. Jangan bagikan kata sandi Anda kepada siapapun.</span></div>
+</div>
+<div class="main">
+  <div class="tabs">
+    <button class="tab active" data-cat="all" onclick="filterCat('all')">🌐 <span data-t="all">Semua</span></button>
+    <button class="tab" data-cat="resmi" onclick="filterCat('resmi')">🏛️ <span data-t="resmi">Platform Resmi</span></button>
+    <button class="tab" data-cat="bahan" onclick="filterCat('bahan')">📚 <span data-t="bahan">Bahan Ajar</span></button>
+    <button class="tab" data-cat="jurnal" onclick="filterCat('jurnal')">📖 <span data-t="jurnal">Referensi</span></button>
+    <button class="tab" data-cat="tools" onclick="filterCat('tools')">🛠️ <span data-t="tools">Tools</span></button>
+  </div>
+  <div class="empty" id="empty"><div class="e">🔍</div><p id="etxt">Platform tidak ditemukan.</p></div>
+  <div id="content"></div>
+</div>
+<button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="ip-overlay" id="ip-overlay" onclick="closeInfoOv(event)">
+  <div class="ip-panel">
+    <div class="ip-handle"></div>
+    <div class="ip-head">
+      <div class="ip-ico">🔗</div>
+      <div class="ip-title" id="ip-title">Tentang Nexus UT</div>
+      <button class="ip-close" onclick="closeInfo()">✕</button>
+    </div>
+    <div class="ip-sec">
+      <div class="ip-label" id="ip-l1">Apa itu Nexus UT?</div>
+      <p class="ip-text" id="ip-desc">Nexus UT adalah portal navigasi sumber belajar digital yang mengumpulkan seluruh platform resmi dan sumber belajar Universitas Terbuka dalam satu tempat. Dikembangkan sebagai proyek tugas akhir mahasiswa Program Studi Teknologi Pendidikan Universitas Terbuka.</p>
+    </div>
+    <div class="ip-sec">
+      <div class="ip-label" id="ip-l2">Cara Menggunakan</div>
+      <ul class="ip-steps">
+        <li><div class="ip-n">1</div><span id="ip-s1">Gunakan tab kategori untuk menelusuri platform berdasarkan jenisnya</span></li>
+        <li><div class="ip-n">2</div><span id="ip-s2">Gunakan fitur pencarian untuk menemukan platform dengan cepat</span></li>
+        <li><div class="ip-n">3</div><span id="ip-s3">Klik kartu platform untuk langsung membukanya</span></li>
+        <li><div class="ip-n">4</div><span id="ip-s4">Tekan Install untuk menambahkan Nexus UT ke layar utama HP</span></li>
+      </ul>
+    </div>
+    <div class="ip-sec">
+      <div class="ip-label" id="ip-l3">Keamanan & Privasi</div>
+      <div class="ip-priv-box"><span>⚠️</span><span id="ip-priv">Nexus UT tidak menyimpan data apapun dari pengguna. Login tetap dilakukan di masing-masing platform resmi UT. Jangan pernah bagikan kata sandi akun UT Anda kepada siapapun.</span></div>
+    </div>
+  </div>
+</div>
+<script>
+const D={
+  resmi:{label:{id:'Platform Resmi UT',en:'Official UT Platforms'},lineColor:'#A78BFA',
+    featured:[
+      {icon:'💻',name:'E-Learning UT',sub:{id:'TUTORIAL',en:'TUTORIAL'},desc:{id:'Platform kuliah online resmi UT untuk akses materi dan forum diskusi.',en:'Official UT online learning for course materials and discussion forums.'},grad:'linear-gradient(135deg,#7C3AED,#A855F7)',url:'https://elearning.ut.ac.id'},
+      {icon:'👤',name:'MyUT',sub:{id:'AKADEMIK',en:'ACADEMIC'},desc:{id:'Portal akademik untuk cek nilai, registrasi, dan administrasi mahasiswa.',en:'Academic portal for grades, course registration, and administration.'},grad:'linear-gradient(135deg,#2563EB,#3B82F6)',url:'https://myut.ut.ac.id'}
+    ],
+    items:[
+      {icon:'📋',name:'Silayar',sub:{id:'LAYANAN BELAJAR',en:'LEARNING SERVICE'},desc:{id:'Sistem layanan belajar UT untuk bimbingan dan layanan akademik.',en:'UT learning service for academic guidance and services.'},ibg:'rgba(16,185,129,0.2)',ic:'#6EE7B7',url:'https://silayar.ut.ac.id'},
+      {icon:'📂',name:'Katalog UT',sub:{id:'INFORMASI',en:'INFORMATION'},desc:{id:'Direktori lengkap program studi, mata kuliah, dan kurikulum UT.',en:'Complete directory of UT study programs, courses, and curricula.'},ibg:'rgba(245,158,11,0.2)',ic:'#FCD34D',url:'https://www.ut.ac.id/katalog/'},
+      {icon:'🎯',name:'Layanan AKSI UT',sub:{id:'LAYANAN',en:'SERVICE'},desc:{id:'Pusat layanan akademik dan informasi mahasiswa UT secara online.',en:'Online academic service and information center for UT students.'},ibg:'rgba(239,68,68,0.2)',ic:'#FCA5A5',url:'https://aksi.ut.ac.id/login'},
+      {icon:'🎧',name:'Hallo UT',sub:{id:'BANTUAN',en:'SUPPORT'},desc:{id:'Pusat bantuan dan konsultasi resmi UT untuk pertanyaan mahasiswa.',en:'Official UT help center for student questions and consultations.'},ibg:'rgba(59,130,246,0.2)',ic:'#93C5FD',url:'https://www.ut.ac.id/contact-center/'},
+      {icon:'🌐',name:'Web Resmi UT',sub:{id:'INFORMASI',en:'INFORMATION'},desc:{id:'Website resmi UT untuk informasi umum, pengumuman, dan berita terbaru.',en:'Official UT website for general information and latest announcements.'},ibg:'rgba(124,58,237,0.2)',ic:'#C4B5FD',url:'https://www.ut.ac.id'},
+      {icon:'🎓',name:'Wisuda UT',sub:{id:'KELULUSAN',en:'GRADUATION'},desc:{id:'Portal pendaftaran wisuda dan informasi upacara kelulusan UT.',en:'UT graduation registration and commencement ceremony portal.'},ibg:'rgba(236,72,153,0.2)',ic:'#F9A8D4',url:'https://aksi.ut.ac.id/login'}
+    ]
+  },
+  bahan:{label:{id:'Bahan Ajar Digital UT',en:'UT Digital Learning Materials'},lineColor:'#67E8F9',
+    featured:[
+      {icon:'📖',name:'Kotobee UT',sub:{id:'MODUL DIGITAL',en:'DIGITAL MODULE'},desc:{id:'Platform bahan ajar digital resmi UT untuk modul dan buku teks interaktif.',en:'Official UT digital learning platform for interactive modules and textbooks.'},grad:'linear-gradient(135deg,#0284C7,#06B6D4)',url:'https://univterbuka.kotobee.com/#/'},
+      {icon:'📕',name:'Ruang Baca Virtual',sub:{id:'MODUL',en:'MODULE'},desc:{id:'Ruang baca virtual UT untuk mengakses modul dan bahan ajar digital.',en:'UT virtual reading room for accessing digital modules and materials.'},grad:'linear-gradient(135deg,#6D28D9,#0284C7)',url:'https://pustaka.ut.ac.id/lib/ruangbaca/'}
+    ],
+    items:[
+      {icon:'📺',name:'UT TV',sub:{id:'VIDEO BELAJAR',en:'LEARNING VIDEO'},desc:{id:'Channel YouTube resmi UT dengan video kuliah, tutorial, dan konten edukatif.',en:'Official UT YouTube channel with lecture videos and educational content.'},ibg:'rgba(239,68,68,0.2)',ic:'#FCA5A5',url:'https://youtube.com/@universitasterbukatv'}
+    ]
+  },
+  jurnal:{label:{id:'Referensi & Jurnal',en:'References & Journals'},lineColor:'#6EE7B7',
+    featured:[
+      {icon:'🎓',name:'Google Scholar',sub:{id:'JURNAL ILMIAH',en:'ACADEMIC JOURNAL'},desc:{id:'Mesin pencari jurnal dan artikel ilmiah terlengkap dari seluruh dunia.',en:'Most comprehensive academic article search engine worldwide.'},grad:'linear-gradient(135deg,#047857,#10B981)',url:'https://scholar.google.com'},
+      {icon:'🦅',name:'Garuda',sub:{id:'JURNAL NASIONAL',en:'NATIONAL JOURNAL'},desc:{id:'Portal jurnal ilmiah Indonesia dari Kemdiktisaintek untuk penelitian nasional.',en:'Indonesian academic journal portal from Kemdiktisaintek.'},grad:'linear-gradient(135deg,#0F766E,#14B8A6)',url:'https://garuda.kemdiktisaintek.go.id/'}
+    ],
+    items:[
+      {icon:'⭐',name:'SINTA',sub:{id:'INDEKS RISET',en:'RESEARCH INDEX'},desc:{id:'Science and Technology Index Indonesia untuk direktori jurnal terindeks.',en:'Indonesian Science and Technology Index for indexed journals.'},ibg:'rgba(245,158,11,0.2)',ic:'#FCD34D',url:'https://sinta.kemdiktisaintek.go.id/'},
+      {icon:'📰',name:'Jurnal UT',sub:{id:'JURNAL UT',en:'UT JOURNAL'},desc:{id:'Portal jurnal ilmiah resmi UT berisi penelitian dosen dan mahasiswa.',en:'Official UT academic journal portal with research publications.'},ibg:'rgba(124,58,237,0.2)',ic:'#C4B5FD',url:'https://jurnal.ut.ac.id'},
+      {icon:'📚',name:'Perpusnas Digital',sub:{id:'PERPUSTAKAAN',en:'LIBRARY'},desc:{id:'Perpustakaan Nasional RI digital untuk akses koleksi buku dan referensi gratis.',en:'National Library of Indonesia digital for free book and reference access.'},ibg:'rgba(59,130,246,0.2)',ic:'#93C5FD',url:'https://perpusnas.go.id'}
+    ]
+  },
+  tools:{label:{id:'Tools Belajar Pendukung',en:'Supporting Learning Tools'},lineColor:'#FCD34D',
+    featured:[
+      {icon:'☁️',name:'Google Drive',sub:{id:'PENYIMPANAN',en:'STORAGE'},desc:{id:'Simpan dan akses file tugas serta materi kuliah dari mana saja secara gratis.',en:'Save and access assignment files from anywhere for free.'},grad:'linear-gradient(135deg,#166534,#16A34A)',url:'https://drive.google.com'},
+      {icon:'🎨',name:'Canva',sub:{id:'DESAIN',en:'DESIGN'},desc:{id:'Buat presentasi, poster, dan desain visual untuk tugas kuliah dengan mudah.',en:'Create presentations, posters, and visual designs for assignments easily.'},grad:'linear-gradient(135deg,#7C3AED,#EC4899)',url:'https://www.canva.com'}
+    ],
+    items:[
+      {icon:'📄',name:'SmallPDF',sub:{id:'KELOLA PDF',en:'PDF TOOLS'},desc:{id:'Kelola, konversi, kompres, dan gabungkan file PDF tugas dengan mudah.',en:'Manage, convert, compress, and merge PDF assignment files easily.'},ibg:'rgba(239,68,68,0.2)',ic:'#FCA5A5',url:'https://smallpdf.com'},
+      {icon:'✍️',name:'Grammarly',sub:{id:'CEK BAHASA',en:'GRAMMAR CHECK'},desc:{id:'Periksa tata bahasa dan ejaan tulisan akademik berbahasa Inggris otomatis.',en:'Automatically check grammar and spelling of English academic writing.'},ibg:'rgba(16,185,129,0.2)',ic:'#6EE7B7',url:'https://www.grammarly.com'},
+      {icon:'📝',name:'Google Forms',sub:{id:'KUESIONER',en:'SURVEY'},desc:{id:'Buat kuesioner, survei, dan formulir untuk keperluan tugas dan penelitian.',en:'Create questionnaires, surveys, and forms for assignments and research.'},ibg:'rgba(245,158,11,0.2)',ic:'#FCD34D',url:'https://forms.google.com'},
+      {icon:'🗒️',name:'Notion',sub:{id:'CATATAN',en:'NOTES'},desc:{id:'Aplikasi catatan dan manajemen belajar untuk jadwal studi dan catatan kuliah.',en:'Note-taking app for study schedules and lecture notes.'},ibg:'rgba(124,58,237,0.2)',ic:'#C4B5FD',url:'https://www.notion.so'}
+    ]
+  }
+};
+const T={
+  badge:{id:'Portal Navigasi Mahasiswa UT',en:'UT Student Navigation Portal'},
+  ht1:{id:'Satu Pintu untuk',en:'One Gateway for'},
+  ht2:{id:'Semua Platform Belajar UT',en:'All UT Learning Platforms'},
+  hsub:{id:'Nexus UT mengumpulkan seluruh platform resmi dan sumber belajar Universitas Terbuka dalam satu tempat yang mudah diakses kapan saja.',en:'Nexus UT gathers all official UT platforms and learning resources in one place, accessible anytime.'},
+  ptxt:{id:'Nexus UT hanya mengarahkan ke platform resmi UT. Login dilakukan di masing-masing platform. Jangan bagikan kata sandi Anda kepada siapapun.',en:'Nexus UT only redirects to official UT platforms. Login is done on each platform. Never share your password.'},
+  etxt:{id:'Platform tidak ditemukan. Coba kata kunci lain.',en:'Platform not found. Try another keyword.'},
+  all:{id:'Semua',en:'All'},resmi:{id:'Platform Resmi',en:'Official'},bahan:{id:'Bahan Ajar',en:'Materials'},jurnal:{id:'Referensi',en:'References'},tools:{id:'Tools',en:'Tools'},
+  'ip-title':{id:'Tentang Nexus UT',en:'About Nexus UT'},
+  'ip-l1':{id:'Apa itu Nexus UT?',en:'What is Nexus UT?'},
+  'ip-l2':{id:'Cara Menggunakan',en:'How to Use'},
+  'ip-l3':{id:'Keamanan & Privasi',en:'Security & Privacy'},
+  'ip-desc':{id:'Nexus UT adalah portal navigasi sumber belajar digital yang mengumpulkan seluruh platform resmi dan sumber belajar Universitas Terbuka dalam satu tempat. Dikembangkan sebagai proyek tugas akhir mahasiswa Program Studi Teknologi Pendidikan Universitas Terbuka.',en:'Nexus UT is a digital learning navigation portal that gathers all official UT platforms in one place. Developed as a final project by a student of Educational Technology at Universitas Terbuka.'},
+  'ip-s1':{id:'Gunakan tab kategori untuk menelusuri platform berdasarkan jenisnya',en:'Use category tabs to browse platforms by type'},
+  'ip-s2':{id:'Gunakan fitur pencarian untuk menemukan platform dengan cepat',en:'Use the search feature to find platforms quickly'},
+  'ip-s3':{id:'Klik kartu platform untuk langsung membukanya',en:'Click a platform card to open it directly'},
+  'ip-s4':{id:'Tekan Install untuk menambahkan Nexus UT ke layar utama HP',en:'Tap Install to add Nexus UT to your home screen'},
+  'ip-priv':{id:'Nexus UT tidak menyimpan data apapun dari pengguna. Login tetap dilakukan di masing-masing platform resmi UT. Jangan pernah bagikan kata sandi akun UT Anda kepada siapapun.',en:'Nexus UT does not store any user data. Login is done on each official UT platform. Never share your UT password with anyone.'}
+};
+let lang='id',cat='all',q='',dp=null;
+function render(){
+  const cont=document.getElementById('content');cont.innerHTML='';let tot=0;
+  const cats=cat==='all'?Object.entries(D):[[cat,D[cat]]];
+  cats.forEach(([k,c])=>{
+    let feat=c.featured,items=c.items;
+    if(q){const lq=q.toLowerCase();const f=i=>i.name.toLowerCase().includes(lq)||i.desc[lang].toLowerCase().includes(lq)||c.label[lang].toLowerCase().includes(lq);feat=feat.filter(f);items=items.filter(f)}
+    if(!feat.length&&!items.length)return;
+    tot+=feat.length+items.length;
+    const sec=document.createElement('div');sec.className='section';
+    sec.innerHTML=`<div class="sec-head"><div class="sec-line" style="background:${c.lineColor}"></div><div class="sec-title">${c.label[lang]}</div><div class="sec-count">${feat.length+items.length}</div></div>${feat.length?`<div class="feat-grid">${feat.map(i=>`<a class="feat-card" style="background:${i.grad}" href="${i.url}" target="_blank" rel="noopener"><div class="fc-top"><div class="fc-icon">${i.icon}</div><div class="fc-arr">↗</div></div><div><div class="fc-name">${i.name}</div><div class="fc-sub">${i.sub[lang]}</div><div class="fc-desc">${i.desc[lang]}</div></div></a>`).join('')}</div>`:''}${items.length?`<div class="list-grid">${items.map(i=>`<a class="list-card" href="${i.url}" target="_blank" rel="noopener"><div class="lc-icon" style="background:${i.ibg}">${i.icon}</div><div class="lc-body"><div class="lc-name">${i.name}</div><div class="lc-sub" style="color:${i.ic}">${i.sub[lang]}</div><div class="lc-desc">${i.desc[lang]}</div></div><div class="lc-right"><div class="dot"></div><div class="arr">›</div></div></a>`).join('')}</div>`:''}`;
+    cont.appendChild(sec)
+  });
+  document.getElementById('empty').style.display=tot===0?'block':'none'
+}
+function filterCat(c){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===c));render()}
+function doSearch(){q=document.getElementById('sinput').value.trim();document.getElementById('sclr').style.display=q?'block':'none';render()}
+function clearSearch(){document.getElementById('sinput').value='';q='';document.getElementById('sclr').style.display='none';render()}
+function toggleLang(){
+  lang=lang==='id'?'en':'id';
+  document.getElementById('lbtn').textContent=lang==='id'?'🌐 EN':'🌐 ID';
+  document.getElementById('sinput').placeholder=lang==='id'?'Cari platform atau sumber belajar...':'Search platforms or learning resources...';
+  ['badge','ht1','ht2','hsub','ptxt','etxt'].forEach(id=>{const el=document.getElementById(id);if(el&&T[id])el.textContent=T[id][lang]});
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[k])el.textContent=T[k][lang]});
+  Object.keys(T).forEach(k=>{const el=document.getElementById(k);if(el&&T[k][lang])el.textContent=T[k][lang]});
+  render()
+}
+function openInfo(){document.getElementById('ip-overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeInfo(){document.getElementById('ip-overlay').classList.remove('open');document.body.style.overflow=''}
+function closeInfoOv(e){if(e.target===document.getElementById('ip-overlay'))closeInfo()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('ibtn').style.display='inline-block'});
+function installPWA(){if(!dp)return;dp.prompt();dp.userChoice.then(()=>{dp=null;document.getElementById('ibtn').style.display='none'})}
+if('serviceWorker' in navigator){const sw=`const C='nxut-v7';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'})))}
+const mf={name:'Nexus UT',short_name:'Nexus UT',start_url:'/',display:'standalone',background_color:'#0D0820',theme_color:'#0D0820',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='50%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Cg transform='translate(256,256) scale(0.6)'%3E%3Ccircle cx='0' cy='0' r='140' stroke='white' stroke-width='28' fill='none' opacity='0.95'/%3E%3Ccircle cx='0' cy='0' r='48' fill='white'/%3E%3Ccircle cx='0' cy='-200' r='38' fill='white' opacity='0.9'/%3E%3Ccircle cx='0' cy='200' r='38' fill='white' opacity='0.9'/%3E%3Ccircle cx='-200' cy='0' r='38' fill='white' opacity='0.9'/%3E%3Ccircle cx='200' cy='0' r='38' fill='white' opacity='0.9'/%3E%3Cline x1='0' y1='-162' x2='0' y2='-130' stroke='white' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='0' y1='130' x2='0' y2='162' stroke='white' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='-162' y1='0' x2='-130' y2='0' stroke='white' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='130' y1='0' x2='162' y2='0' stroke='white' stroke-width='24' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+document.head.appendChild(Object.assign(document.createElement('link'),{rel:'manifest',href:URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/json'}))}));
+window.addEventListener('offline',()=>document.getElementById('offbar').style.display='block');
+window.addEventListener('online',()=>document.getElementById('offbar').style.display='none');
+window.addEventListener('scroll',()=>document.getElementById('stb').classList.toggle('show',scrollY>300));
+render();
+</script>
+</body>
+</html>
